@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoCollo DZ | Pro Customizer</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* تنسيق سريع لضمان ظهور القائمة والمنطقة المخصصة للسيارة */
+        body { margin: 0; display: flex; font-family: sans-serif; }
+        .sidebar { width: 300px; height: 100vh; overflow-y: auto; background: #fff; padding: 15px; box-shadow: 2px 0 5px rgba(0,0,0,0.1); z-index: 10; }
+        .viewer-container { flex-grow: 1; height: 100vh; background: #f0f0f0; position: relative; }
+        canvas { width: 100%; height: 100%; display: block; }
+        .section-label { display: block; margin-top: 15px; font-weight: bold; border-right: 3px solid #000; padding-right: 8px; }
+        .input-group { display: flex; gap: 5px; margin-top: 5px; }
+        button { cursor: pointer; padding: 8px; }
+        .view-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; margin-top: 5px; }
+        .ai-gradient { background: linear-gradient(45deg, #6a11cb, #2575fc); color: white; border: none; }
+        #orderBtn { width: 100%; margin-top: 20px; background: #000; color: #fff; padding: 12px; }
+    </style>
+</head>
+<body>
+
+    <aside class="sidebar">
+        <h1>AutoCollo DZ</h1>
+        <p class="subtitle">تخصيص 3D احترافي</p>
+
+        <span class="section-label">البحث عن سيارة:</span>
+        <div class="input-group">
+            <input type="text" id="searchInput" placeholder="مثال: cupra, clio...">
+            <button id="searchBtn" style="background: #000; color: #fff;">بحث</button>
+        </div>
+
+        <span class="section-label">زوايا الرؤية:</span>
+        <div class="view-grid">
+            <button class="btn-view" onclick="changeView('right')">الجهة اليمنى</button>
+            <button class="btn-view" onclick="changeView('left')">الجهة اليسرى</button>
+            <button class="btn-view" onclick="changeView('front')">الواجهة</button>
+            <button class="btn-view" onclick="changeView('back')">الخلفية</button>
+        </div>
+
+        <span class="section-label">تعديل لون الهيكل:</span>
+        <div class="color-wrapper" style="display: flex; gap: 10px; margin-top: 5px;">
+            <input type="color" id="colorPicker" value="#2c3e50">
+            <button id="colorBtn" style="flex-grow: 1;">تطبيق اللون</button>
+        </div>
+
+        <span class="section-label">الملصقات:</span>
+        <div class="input-group">
+            <button onclick="setSticker('fire')" style="flex: 1;">🔥 لهب</button>
+            <button onclick="setSticker('logo')" style="flex: 1;">🏁 شعار</button>
+        </div>
+
+        <span class="section-label">الذكاء الاصطناعي (AI):</span>
+        <div class="input-group" style="flex-direction: column;">
+            <textarea id="aiPrompt" placeholder="صف اللون..." style="height: 60px;"></textarea>
+            <button id="aiBtn" class="ai-gradient">توليد ✨</button>
+        </div>
+
+        <button id="orderBtn">إرسال التصميم للمحل 📤</button>
+    </aside>
+
+    <div class="viewer-container">
+        <canvas id="scene"></canvas>
+    </div>
+
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+            "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+        }
+    }
+    </script>
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>
